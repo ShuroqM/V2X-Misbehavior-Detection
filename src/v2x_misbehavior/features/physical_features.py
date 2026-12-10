@@ -9,7 +9,10 @@ import math
 
 import numpy as np
 
-from feature_names import PHYSICAL_VARIABLES
+try:
+    from .feature_names import PHYSICAL_VARIABLES
+except ImportError:  # legacy standalone/test import
+    from feature_names import PHYSICAL_VARIABLES
 
 
 def _xy(pos):

@@ -8,7 +8,10 @@ Input: the labels present in a unit, each either "normal" or an attack-class nam
 
 The same rule is applied to the retained messages of a window and to the window labels of a sequence.
 """
-from contracts import CLASS_IDS, NORMAL
+try:
+    from .contracts import CLASS_IDS, NORMAL
+except ImportError:  # legacy standalone/test import
+    from contracts import CLASS_IDS, NORMAL
 
 MULTIPLE_ATTACKS = "multiple_attack_types"
 

@@ -3,16 +3,20 @@
 This is NOT VeReMi data. The generator only produces rows with the same columns, so the pipeline
 can be exercised end to end. Windowing uses Role 2's vendored create_windows (audit mode) unchanged.
 """
-import sys
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
-if str(ROOT / "vendor_role2") not in sys.path:
-    sys.path.insert(0, str(ROOT / "vendor_role2"))
-from windowing import create_windows  # noqa: E402  (Role 2 code, vendored unchanged)
+try:
+    from ..data.windowing import create_windows  # shared Role 2 implementation
+except ImportError:  # legacy standalone/test import
+    import sys
+    from pathlib import Path
+    ROOT = Path(__file__).resolve().parent
+    DATA_DIR = ROOT.parent / "data"
+    if str(DATA_DIR) not in sys.path:
+        sys.path.insert(0, str(DATA_DIR))
+    from windowing import create_windows
 
 WINDOW_NS = 1_000_000_000
 

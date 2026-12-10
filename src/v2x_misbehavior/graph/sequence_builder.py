@@ -21,8 +21,12 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from contracts import MAX_TIME_STEP_NS, N_STATS, SEQ_LEN, STRIDE
-from labels import label_id, resolve_label
+try:
+    from .contracts import MAX_TIME_STEP_NS, N_STATS, SEQ_LEN, STRIDE
+    from .labels import label_id, resolve_label
+except ImportError:  # legacy standalone/test import
+    from contracts import MAX_TIME_STEP_NS, N_STATS, SEQ_LEN, STRIDE
+    from labels import label_id, resolve_label
 
 GRAPH_INDEX_NEEDED = ("window_id", "split", "run", "window_index", "window_start_ns", "valid", "label")
 

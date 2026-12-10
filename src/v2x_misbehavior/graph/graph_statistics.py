@@ -16,7 +16,10 @@ Conventions (these reproduce the authors' fixture, tests/fixtures/graph_stats_fi
 """
 import numpy as np
 
-from contracts import N_PHYS, N_STATS, PHYSICAL_VARIABLES, TRAIN
+try:
+    from .contracts import N_PHYS, N_STATS, PHYSICAL_VARIABLES, TRAIN
+except ImportError:  # legacy standalone/test import
+    from contracts import N_PHYS, N_STATS, PHYSICAL_VARIABLES, TRAIN
 
 STAT_BLOCKS = ("mean", "std", "min", "max")
 STAT_NAMES = (

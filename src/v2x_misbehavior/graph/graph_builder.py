@@ -20,17 +20,20 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from contracts import (
-    CLASS_IDS,
-    N_PHYS,
-    NORMAL,
-    ORDER_COLUMN,
-    P0_NODE_KEYS,
-    SUBSET_ATTACK_TYPE,
-    TRAIN,
-)
-from graph_statistics import STAT_NAMES, compute_graph_statistics
-from labels import label_id, resolve_label
+try:  # package import
+    from .contracts import (
+        CLASS_IDS, N_PHYS, NORMAL, ORDER_COLUMN, P0_NODE_KEYS,
+        SUBSET_ATTACK_TYPE, TRAIN,
+    )
+    from .graph_statistics import STAT_NAMES, compute_graph_statistics
+    from .labels import label_id, resolve_label
+except ImportError:  # legacy standalone/test import
+    from contracts import (
+        CLASS_IDS, N_PHYS, NORMAL, ORDER_COLUMN, P0_NODE_KEYS,
+        SUBSET_ATTACK_TYPE, TRAIN,
+    )
+    from graph_statistics import STAT_NAMES, compute_graph_statistics
+    from labels import label_id, resolve_label
 
 # Role 2 normalized columns used for the eight physical variables (Role 4 physical_matrix order).
 ROLE2_FEATURE_COLUMNS = (
