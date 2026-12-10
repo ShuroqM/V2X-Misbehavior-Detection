@@ -1,0 +1,7 @@
+# Role 6 environment. After installing, run:  pip freeze > requirements.lock.txt
+# and commit the lock file (the guide asks for a reproducible version record).
+torch
+numpy
+pytest
+# Optional, only if the install works (otherwise document the error, see training_notes.md):
+# torch_geometric

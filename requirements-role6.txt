@@ -1,0 +1,4 @@
+# Role 6 prototype dependencies; install separately from core pipeline
+torch
+numpy
+pytest
