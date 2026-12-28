@@ -6,6 +6,6 @@ scikit-learn
 networkx
 pytest
 
-# Role 6 deep-learning dependencies (install if running GAT/BiLSTM)
+# Neural Models deep-learning dependencies (install if running GAT/BiLSTM)
 torch
 torch-geometric

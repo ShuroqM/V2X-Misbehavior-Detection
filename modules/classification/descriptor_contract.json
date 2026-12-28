@@ -1,0 +1,14 @@
+{
+  "status": "fixed_from_matlab_reference",
+  "descriptors": [
+    "mean",
+    "std",
+    "min",
+    "max",
+    "last"
+  ],
+  "std_ddof": 1,
+  "channels_per_descriptor": 34,
+  "layout": "index = descriptor_position * 34 + channel_index; time axis oldest window first",
+  "note": "Descriptor order and sample standard deviation follow the MATLAB reference sequenceSummaryStandalone implementation."
+}

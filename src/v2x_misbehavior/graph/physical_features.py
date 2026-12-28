@@ -57,7 +57,7 @@ ROLE2_COLUMNS = ("sender_pos_x", "sender_pos_y", "sender_spd", "sender_acl", "se
 
 
 def physical_matrix(table):
-    """Role 2 message table (DataFrame) -> [rows, 8], same order and row order (unscaled)."""
+    """Data Preparation message table (DataFrame) -> [rows, 8], same order and row order (unscaled)."""
     missing = [c for c in ROLE2_COLUMNS if c not in table.columns]
     if missing:
         raise ValueError(f"missing columns: {missing}")

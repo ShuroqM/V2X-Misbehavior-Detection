@@ -1,4 +1,4 @@
-"""One label rule for windows and for sequences (Role 3 brief, steps 9 and 10).
+"""One label rule for windows and for sequences (Graph Construction brief, steps 9 and 10).
 
 Input: the labels present in a unit, each either "normal" or an attack-class name.
 
@@ -33,5 +33,5 @@ def resolve_label(labels):
 
 
 def label_id(label):
-    """Role 4 class id for a resolved label."""
+    """Classification class id for a resolved label."""
     return CLASS_IDS[label]

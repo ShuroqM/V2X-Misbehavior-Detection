@@ -1,5 +1,0 @@
-0828c9d0a5c5063731bd0a17d601065e  vendor_role2/windowing.py
-65ae97cb615839eeb905699cc0334ab9  vendor_role4/feature_names.py
-df524efcb69d81b3bc70c961e4e0a136  vendor_role4/physical_features.py
-ebc9af5e87533ab81847b2b4763dc237  tests/fixtures/graph_stats_fixture.json
-a052788e8447bb5b63919343ab934561  vendor_role2/loader.py

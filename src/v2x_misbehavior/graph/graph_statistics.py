@@ -28,7 +28,7 @@ STAT_NAMES = (
 )
 assert len(STAT_NAMES) == N_STATS
 
-# Floor for the second-stage scaler (Role 4 preprocessing; the message-level floor is eps).
+# Floor for the second-stage scaler (Classification preprocessing; the message-level floor is eps).
 SECOND_STAGE_FLOOR = 1e-6
 
 
@@ -70,7 +70,7 @@ class StatScaler:
 
     Sample std (ddof 1). A column whose std is below SECOND_STAGE_FLOOR uses divisor 1.
     Columns are scaled independently, so fitting these 34 columns gives the same values as
-    fitting the full [64 GAT | 34 stats] block (Role 4 preprocessing docstring).
+    fitting the full [64 GAT | 34 stats] block (Classification preprocessing docstring).
     """
 
     def __init__(self, mean, scale):

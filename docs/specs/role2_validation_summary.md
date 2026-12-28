@@ -1,4 +1,4 @@
-# Role 2 – Week 1 Validation Summary
+# Data Preparation – Week 1 Validation Summary
 
 ## Objective
 
@@ -110,7 +110,7 @@ The reported graph validity is an exploratory structural check using sender and 
 - Exact official scenario reference timestamps require confirmation.
 - The current subset contains Normal and Data Replay labels only.
 - Structural validity does not establish final model performance.
-- The graph node identity mapping must be finalized with Role 3.
+- The graph node identity mapping must be finalized with Graph Construction.
 - No model training was performed during this task.
 
 ## 9. Conclusion

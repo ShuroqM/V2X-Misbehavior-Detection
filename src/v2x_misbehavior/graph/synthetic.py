@@ -1,14 +1,14 @@
-"""Synthetic messages in the Role 2 normalized shape, for tests and the example.
+"""Synthetic messages in the Data Preparation normalized shape, for tests and the example.
 
 This is NOT VeReMi data. The generator only produces rows with the same columns, so the pipeline
-can be exercised end to end. Windowing uses Role 2's vendored create_windows (audit mode) unchanged.
+can be exercised end to end. Windowing uses Data Preparation's vendored create_windows (audit mode) unchanged.
 """
 
 import numpy as np
 import pandas as pd
 
 try:
-    from ..data.windowing import create_windows  # shared Role 2 implementation
+    from ..data.windowing import create_windows  # shared Data Preparation implementation
 except ImportError:  # legacy standalone/test import
     import sys
     from pathlib import Path
@@ -63,7 +63,7 @@ def to_frame(rows, drop_attack_type=False):
 
 
 def windowed(rows, drop_attack_type=False, shuffle_seed=None):
-    """Rows -> (observations with window_id, window table) via Role 2 audit windowing.
+    """Rows -> (observations with window_id, window table) via Data Preparation audit windowing.
 
     shuffle_seed shuffles the observation rows afterwards, to show the builder does not depend on
     input row order.
@@ -78,7 +78,7 @@ def simulate_run(split, run, seed, n_vehicles=10, seconds=30, p_receive=0.6, rep
                  self_prob=0.02, skip_seconds=()):
     """Vehicles on a straight highway broadcast once per second. Returns receiver-log rows.
 
-    Heading 90 (east) or 270 (west) matches the Role 4 convention: x = speed * sin(hed), y = speed * cos(hed).
+    Heading 90 (east) or 270 (west) matches the Classification convention: x = speed * sin(hed), y = speed * cos(hed).
     skip_seconds creates silent seconds, which become gap windows.
     """
     rng = np.random.default_rng(seed)

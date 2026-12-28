@@ -76,7 +76,7 @@ def test_second_stage_scaler_is_train_valid_only_and_floors_constant_columns():
     base[3] = 1e6             # Validation: must be ignored
     sc = fit_stat_scaler(index, base)
     np.testing.assert_allclose(sc.mean_[1:], np.arange(1, 34) + 1.0)
-    np.testing.assert_allclose(sc.scale_[1:], np.sqrt(2.0))
+    np.testing.assert_allclose(sc.scale_[1:], np.sqrt(2.0))  # sample SD (ddof=1)
     assert sc.mean_[0] == 5.0 and sc.scale_[0] == 1.0          # floor: divisor 1
     out = sc.transform(np.vstack([base[0], np.full(34, np.nan)]))
     assert np.isnan(out[1]).all() and np.isfinite(out[0]).all()

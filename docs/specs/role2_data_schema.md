@@ -96,8 +96,8 @@ Windows use half-open time intervals with a duration of 1,000,000,000 nanosecond
 - sender_id, sender_alias, messageID and attacker must not be used as predictive model features.
 - Identifiers are retained for graph bookkeeping, traceability and evaluation only.
 - The normalized tables are intermediate data tables, not model-ready feature matrices.
-- The final eight physical input features must follow the specification provided by Role 4.
-- Graph node identity mapping must be agreed with Role 3.
+- The final eight physical input features must follow the specification provided by Classification.
+- Graph node identity mapping must be agreed with Graph Construction.
 
 ## 7. Loader Interface
 

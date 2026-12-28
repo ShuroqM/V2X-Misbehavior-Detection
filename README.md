@@ -1,39 +1,68 @@
-# V2X Misbehavior Detection — Week 2 Integrated Source
+# V2X Misbehavior Detection — Integrated Research Implementation
 
-This repository combines the Week 1 integration baseline with the latest Week 2 deliverables for Roles 2–6. Each role is preserved under `modules/roleN/`; Week 1 shared package code remains under `src/v2x_misbehavior/`.
+This repository implements a four-class V2X misbehavior-detection workflow using the available Normal, CPO, CSO and Data Replay data. The MATLAB experiment scripts supplied with the research paper are the reference for the baseline methodology. Dataset size and resulting metrics may differ because the available dataset is not the authors' curated split.
 
-## Setup
+## Functional layout
 
-Python 3.10+ is required. Create and activate a virtual environment, then install dependencies:
+- `modules/data_preparation/` — JSON loading, physical-feature extraction, four-class labels, Train-fitted standardization and paper-compatible windowing.
+- `modules/graph_sequence/` — graph construction, 34 graph statistics, sequence construction and consistency-feature extension.
+- `modules/neural_models/` — authors-style GAT and BiLSTM architectures, training and embedding export.
+- `modules/classification/` — temporal descriptors, physical/fused feature assembly, bagged-tree selection and final evaluation.
+- `modules/attribution/` — separate sender-attribution research extension; it is not mixed into the detection baseline.
+- `src/v2x_misbehavior/` — shared package contracts and reusable data/graph utilities.
+- `data/raw/` — place the four source scenario folders here; raw data and generated outputs are intentionally not committed.
 
-```bash
+## Environment
+
+Python 3.10+. Install the common dependencies:
+
+```powershell
 python -m venv .venv
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-For Role 6, install the PyTorch/PyG build compatible with your machine and Python/CUDA version using the official PyTorch Geometric installation instructions before running its training scripts.
+Install a PyTorch and PyTorch-Geometric build compatible with your Python, OS and CUDA version before running neural training. Do not install a random CUDA wheel; use the official PyTorch selector and matching PyG instructions.
 
-## Run tests
+## Tests
 
-```bash
+```powershell
 python run_week2_tests.py
 ```
 
-## Role entry points
+## Data placement
 
-- Role 2: `modules/role2/src/` — inspect `four_class_loader.py`, `four_class_windowing.py`, `physical_standardizer.py`, and `validation_summary.md`.
-- Role 3: `modules/role3/run_approved_pipeline.py` and `modules/role3/run_real_subset.py`. Read `modules/role3/README.md` first.
-- Role 4: `modules/role4/pipeline.py`, `modules/role4/final_test.py`; see `modules/role4/README.md`.
-- Role 5: `modules/role5/phase2/src/`; see its evaluation protocol and development report.
-- Role 6: `modules/role6/train_gat.py`, `modules/role6/train_bilstm.py`, and `modules/role6/export_test.py`; see its README and training notes.
+`modules/data_preparation/src/four_class_loader.py` expects these folders under `modules/data_preparation/data/`:
 
-## Current release status
+- `InTAS_highway_2/`
+- `InTAS_highway_2_constantPositionOffset/`
+- `InTAS_highway_2_constantSpeedOffset/`
+- `InTAS_highway_2_dataReplay/`
 
-This is a Week 2 integrated **source and test release**. It is not represented as a completed end-to-end trained system yet. In the current build environment, the combined run reached 364 passed and 4 skipped. The remaining 10 Role 3 approved-input test outcomes (8 errors and 2 failures) were blocked by the absence of the `pyarrow` runtime dependency; `pyarrow` is already declared in `requirements.txt`. Re-run `python run_week2_tests.py` after installing the declared dependencies. The full dataset-to-final-prediction orchestration and final frozen Test evaluation remain to be executed. See `docs/WEEK2_INTEGRATION_STATUS.md` and `docs/ROLE_HANDOFF_MAP.md`.
+Each scenario contains `Train`, `Validation`, and `Test` subfolders in the layout used by the source JSON dataset. Keep the original split assignment; do not merge or reshuffle splits.
 
-## Data policy
+## Baseline stages
 
-Place licensed source datasets locally under the documented data paths; do not commit raw datasets, generated Parquet files, checkpoints, embeddings, credentials, or local virtual environments.
+1. Load and validate the four scenarios with `modules/data_preparation/src/four_class_loader.py`.
+2. Fit physical normalization on Train only with `physical_standardizer.py` (sample standard deviation, `ddof=1`) and apply it unchanged to Validation/Test.
+3. Generate the paper-compatible window tables with `four_class_windowing.py`.
+4. Build graphs and ten-window sequences with `modules/graph_sequence/run_approved_pipeline.py`.
+5. Train the authors-style GAT using `modules/neural_models/train_gat.py`.
+6. Train the BiLSTM using `modules/neural_models/train_bilstm.py`, then export Test embeddings once after the model/scalers are frozen.
+7. Select bagged-tree settings on Validation with `modules/classification/develop.py`; evaluate the frozen Test set with `modules/classification/final_test.py`.
+
+The stage scripts accept explicit input/output paths. Their exact commands and file contracts are documented in the corresponding functional module READMEs. Test is not used for tuning. Attribution is evaluated separately and must not alter baseline features, labels, splits, or predictions.
+
+## Methodology fidelity notes
+
+- Physical-message normalization: sample SD (`ddof=1`), matching MATLAB `std(X,0,...)`.
+- GAT embedding normalization: sample SD (`ddof=1`), fitted on Train only.
+- Graph-statistic scaling and temporal descriptor standard deviation: sample SD (`ddof=1`), matching MATLAB `std(X,0,...)`.
+- Sender/receiver IDs are retained for graph identity and alignment, not supplied as numeric predictive features.
+- Window/sequence labels preserve the four classes. A sequence containing multiple attack types is excluded as specified by the reference implementation rather than forced into one class.
+- Results are not expected to numerically reproduce the paper because the data population differs.
+
+## Verification status
+
+The unit/integration suite is available through `run_week2_tests.py`. A passing test suite does not by itself mean a full model has been trained on your local raw dataset. The final experiment is complete only after the stages above have run successfully and the generated manifests, alignment checks and final Test report have been reviewed.

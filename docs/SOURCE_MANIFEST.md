@@ -3,10 +3,10 @@
 Week 1 baseline: `V2X-Misbehavior-Detection.zip` (user-provided local repository snapshot, branch `integration`).
 
 Week 2 submissions incorporated:
-- Role 2 / Raafat: `V2X_Project_updated.zip`
-- Role 3 / Moaz: `V2X_role3_v2_6.zip`
-- Role 4 / Mostafa: `role4_v2x.zip`
-- Role 5 / Abdelrahman: `V2X_Role5 (2).zip`
-- Role 6 / Mariam: `role6_real_data_stage.zip`
+- Data Preparation / Raafat: `V2X_Project_updated.zip`
+- Graph Construction / Moaz: `V2X_role3_v2_6.zip`
+- Classification / Mostafa: `role4_v2x.zip`
+- Attribution / Abdelrahman: `V2X_Role5 (2).zip`
+- Neural Models / Mariam: `role6_real_data_stage.zip`
 
-All five Week 2 role submissions are preserved under `modules/roleN/`. Role 6's vendored Role 3 code is retained because its training scripts depend on that copy; the canonical Week 2 Role 3 delivery is separately preserved under `modules/role3/`. Generated datasets, Parquet outputs, binary model checkpoints, and generated embedding arrays are excluded from this source release and are not overwritten or represented as newly regenerated.
+The implementation is organized by function under `modules/`: data preparation, graph/sequence construction, neural models, classification, and the separate attribution extension. Shared implementation files are kept in one canonical location wherever practical. Generated datasets, Parquet outputs, binary model checkpoints, and generated embedding arrays are excluded from this source release and are not overwritten or represented as newly regenerated.

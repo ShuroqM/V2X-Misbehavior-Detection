@@ -1,22 +1,22 @@
-"""Role 3 contracts: constants, names, and the approved node-key convention.
+"""Graph Construction contracts: constants, names, and the approved node-key convention.
 
 Nothing in this module reads data. Other modules import these values so that each constant
 has exactly one definition.
 """
 from dataclasses import dataclass
 
-# Windowing (Role 2): one-second, half-open windows on int64 nanosecond timestamps.
+# Windowing (Data Preparation): one-second, half-open windows on int64 nanosecond timestamps.
 WINDOW_NS = 1_000_000_000
 
-# Sequence rules (Role 4 handoff v2, rule 6; Role 3 brief, step 8).
+# Sequence rules (Classification handoff v2, rule 6; Graph Construction brief, step 8).
 SEQ_LEN = 10
 STRIDE = 1                          # fixed by the brief; not a parameter
 MAX_TIME_STEP_NS = 1_500_000_000    # consecutive graph windows must be at most 1.5 s apart
 
-# Exact split name used by Role 2.
+# Exact split name used by Data Preparation.
 TRAIN = "Train"
 
-# Eight physical variables. Names and order CONFIRMED by Role 4 (handoff v2, 5 Dec 2026).
+# Eight physical variables. Names and order CONFIRMED by Classification (handoff v2, 5 Dec 2026).
 PHYSICAL_VARIABLES = (
     "position_x", "position_y", "speed_x", "speed_y",
     "acceleration_x", "acceleration_y", "heading", "distance",
@@ -25,10 +25,10 @@ N_PHYS = len(PHYSICAL_VARIABLES)
 
 # 34 graph statistics (graph_statistics.py documents the slot order).
 N_STATS = 34
-N_GAT = 64                          # Role 6 block; model input is [64 GAT | 34 stats] = 98 columns
+N_GAT = 64                          # Neural Models block; model input is [64 GAT | 34 stats] = 98 columns
 N_INPUT = N_GAT + N_STATS
 
-# Class names and ids: Role 4 README. The Week 1 subset holds only normal and data_replay.
+# Class names and ids: Classification README. The Week 1 subset holds only normal and data_replay.
 NORMAL = "normal"
 CLASS_IDS = {
     NORMAL: 0,
@@ -36,7 +36,7 @@ CLASS_IDS = {
     "constant_speed_offset": 2,
     "data_replay": 3,
 }
-# Role 2's `attacker` column is binary and the subset has one attack class, so attacker == 1
+# Data Preparation's `attacker` column is binary and the subset has one attack class, so attacker == 1
 # maps to this class unless the message table carries an `attack_type` column.
 SUBSET_ATTACK_TYPE = "data_replay"
 

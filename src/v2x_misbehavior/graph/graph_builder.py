@@ -1,6 +1,6 @@
-"""Role 3 graph_builder: one-second windows -> global directed communication graphs.
+"""Graph Construction graph_builder: one-second windows -> global directed communication graphs.
 
-Rules per window (Role 4 handoff v2 build rules, Role 3 brief steps 2-6):
+Rules per window (Classification handoff v2 build rules, Graph Construction brief steps 2-6):
   1. Drop self-messages (sender key == receiver key). They are counted, then ignored for the
      graph, the statistics and the label.
   2. Standardize the 8 physical variables with the MessageScaler, fitted once on Train messages.
@@ -35,7 +35,7 @@ except ImportError:  # legacy standalone/test import
     from graph_statistics import STAT_NAMES, compute_graph_statistics
     from labels import label_id, resolve_label
 
-# Role 2 normalized columns used for the eight physical variables (Role 4 physical_matrix order).
+# Data Preparation normalized columns used for the eight physical variables (Classification physical_matrix order).
 ROLE2_FEATURE_COLUMNS = (
     "sender_pos_x", "sender_pos_y", "sender_spd", "sender_acl", "sender_hed",
     "receiver_pos_x", "receiver_pos_y",
@@ -71,9 +71,9 @@ def endpoint_keys(df, contract=P0_NODE_KEYS):
 
 
 def raw_physical_matrix(df):
-    """Role 2 rows -> [rows, 8] raw physical variables, in PHYSICAL_VARIABLES order.
+    """Data Preparation rows -> [rows, 8] raw physical variables, in PHYSICAL_VARIABLES order.
 
-    Same formulas as Role 4 physical_matrix (tested against it), but a non-finite input gives NaN
+    Same formulas as Classification physical_matrix (tested against it), but a non-finite input gives NaN
     instead of raising, so the builder can apply the documented imputation rule.
     """
     _require_columns(df, ROLE2_FEATURE_COLUMNS, "physical variables")
@@ -209,7 +209,7 @@ class GraphSnapshot:
     n_self_messages_dropped: int
     n_non_self_edges: int               # E: distinct directed non-self edges (density numerator)
     n_imputed_values: int               # non-finite physical cells replaced by the Train mean
-    role2_valid: object = None          # Role 2's structural flag, kept for comparison only
+    role2_valid: object = None          # Data Preparation's structural flag, kept for comparison only
     role2_label: object = None
     notes: dict = field(default_factory=dict)
 
@@ -217,8 +217,8 @@ class GraphSnapshot:
 def build_graphs(messages, windows, scaler, contract=P0_NODE_KEYS, subset_attack_type=SUBSET_ATTACK_TYPE):
     """Build one GraphSnapshot per row of `windows`, ordered by (split, run, window_index).
 
-    messages: Role 2 windowed observations (must include window_id).
-    windows: Role 2 window metadata. Its message_count must match the messages per window_id.
+    messages: Data Preparation windowed observations (must include window_id).
+    windows: Data Preparation window metadata. Its message_count must match the messages per window_id.
     scaler: a fitted MessageScaler (fit on Train only).
     """
     _require_columns(messages, REQUIRED_MESSAGE_COLUMNS + (contract.sender_column, contract.receiver_column), "messages")
@@ -447,10 +447,10 @@ def message_trace(messages, contract=P0_NODE_KEYS, subset_attack_type=SUBSET_ATT
 
 
 def role2_agreement(graph_index):
-    """Compare Role 3's validity and label with Role 2's flags. Differences are reported, not hidden.
+    """Compare Graph Construction's validity and label with Data Preparation's flags. Differences are reported, not hidden.
 
-    Role 2 counts self-messages in its node set and labels a window Data Replay when any row has
-    attacker == 1. Role 3 drops self-messages first and labels only retained messages, so the two
+    Data Preparation counts self-messages in its node set and labels a window Data Replay when any row has
+    attacker == 1. Graph Construction drops self-messages first and labels only retained messages, so the two
     can differ on windows with a self-message that carries an attack.
     """
     has = graph_index["role2_valid"].notna()

@@ -1,4 +1,4 @@
-"""Role 3 sequence_builder: 10 consecutive valid graph windows -> one sequence (stride 1).
+"""Graph Construction sequence_builder: 10 consecutive valid graph windows -> one sequence (stride 1).
 
 Boundaries that a sequence never crosses:
   * an invalid graph window (it is excluded from the graph statistics table);
@@ -232,7 +232,7 @@ def build_sequences(graph_index, stats, seq_len=SEQ_LEN):
 def assemble_inputs(seq_stats, gat_embeddings):
     """[K, 10, 34] statistics + [K, 10, 64] GAT block -> [K, 10, 98], ordered [GAT | stats].
 
-    The GAT block is Role 6's and is not produced in Week 1.
+    The GAT block is Neural Models's and is not produced in Week 1.
     """
     seq_stats = np.asarray(seq_stats, dtype=float)
     gat = np.asarray(gat_embeddings, dtype=float)

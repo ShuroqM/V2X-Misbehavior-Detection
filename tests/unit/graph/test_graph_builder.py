@@ -209,7 +209,7 @@ def test_message_scaler_fit_ignores_other_splits_and_self_messages():
     np.testing.assert_allclose(small.mean_, with_validation.mean_)
     np.testing.assert_allclose(small.scale_, with_validation.scale_)
     assert small.mean_[0] == pytest.approx(2.0)
-    assert small.scale_[0] == pytest.approx(np.sqrt(2.0))
+    assert small.scale_[0] == pytest.approx(np.sqrt(2.0))  # sample SD (ddof=1), matching the reference scaler
 
 
 def test_message_scaler_floors_constant_columns_and_imputes_nan_to_mean():
@@ -287,7 +287,7 @@ def test_role2_agreement_reports_self_message_attack_difference():
     report = role2_agreement(idx)
     assert report["windows_compared"] == 1
     assert report["valid_flag_mismatches"] == 0
-    assert report["label_mismatches_on_windows_valid_in_both"] == 1   # Role 2 says Data Replay, Role 3 normal
+    assert report["label_mismatches_on_windows_valid_in_both"] == 1   # Data Preparation says Data Replay, Graph Construction normal
 
 
 def test_key_overlap_report_is_marked_unconfirmed():

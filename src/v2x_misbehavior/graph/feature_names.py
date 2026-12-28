@@ -1,4 +1,4 @@
-"""Fixed feature order shared by Role 3, Role 4 and Role 6. See feature_spec.md."""
+"""Fixed feature order shared by Graph Construction, Classification and Neural Models. See feature_spec.md."""
 
 # Names and order from the authors' code (cfg.featureNames in 1Experiments.m and 2Experiments.m).
 PHYSICAL_VARIABLES = (

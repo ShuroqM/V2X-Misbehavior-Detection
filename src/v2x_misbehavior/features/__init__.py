@@ -1,1 +1,1 @@
-"""Role 4 dependency staging area."""
+"""Classification dependency staging area."""
