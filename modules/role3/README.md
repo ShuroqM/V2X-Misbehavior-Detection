@@ -6,11 +6,11 @@
 |---|---|
 | Inputs | Role 2's approved standardized observations and manifest, all four scenarios and three splits. Hashes and standardization verified on every load. |
 | Canonical 34-D statistics | `graph_statistics.py`. Verified against the authors' MATLAB definitions (table below) and against an independent recomputation. |
-| Graphs and sequences | Generated for both window conventions (`audit`, `floored`). Counts agree with Role 2's window tables. |
-| Independent cross-check (Mostafa) | `independent_check.py`: PASS for both conventions. |
+| Graphs and sequences | Canonical production output uses `floored` only. `audit` is retained for historical comparison and tests. |
+| Independent cross-check (Mostafa) | `independent_check.py`: historical checks cover both conventions; production uses `floored`. |
 | Tests | 128 pass, 1 skipped (`python -m pytest -q`; set `V2X_ROLE2_ROOT` to include the real-data regression). |
-| Handoff to Mariam | `handoff/README.md`. Files are in `handoff/audit/` and `handoff/floored/`. |
-| Team decisions still open | Window convention and node-key sign-off (open items 1–2). The Team Leader's rules document was not in the archive. |
+| Handoff to Mariam | `handoff/README.md`. Canonical files are in `handoff/floored/`. |
+| Team decisions still open | Window convention: CONFIRMED `floored`. Node-key convention: CONFIRMED as one shared key space for `sender_id` and receiver filename ID. |
 
 ## What changed in this round
 
@@ -97,9 +97,9 @@ Unresolved items from this comparison:
 
 Role 3's implementation and the independent check agree on all 50,400 + 50,076 windows to 1.8e-14.
 
-## Node-key evidence (open item 2)
+## Node-key evidence and approved contract
 
-The working contract is unchanged: sender and receiver ids are one key space (`contracts.P0_NODE_KEYS`).
+The approved contract maps sender and receiver ids into one shared key space (`contracts.P0_NODE_KEYS`).
 Facts from this run:
 
 - Every receiver id appears as a sender id in every split (100%), and no message is a self-message. The
@@ -183,7 +183,7 @@ window), `graph_stats_raw_34.npz` (34 raw statistics), `stat_scaler.json` (secon
 | # | Decision | Basis | Change in |
 |---|---|---|---|
 | 1 | Self-messages dropped before everything else | Role 4 handoff, build rule 1 | `graph_builder._build_one` |
-| 2 | Node key: sender_id and receiver filename id in one space (working contract, not signed off) | Open item 2; the authors' code uses one vehicle set | `contracts.P0_NODE_KEYS` |
+| 2 | Node key: sender_id and receiver filename id in one space (team-approved contract) | Open item 2; the authors' code uses one vehicle set | `contracts.P0_NODE_KEYS` |
 | 3 | Latest sender row = largest `rcvTime`, ties by `receiver_file`, `source_row` | Role 4 says "time order" without naming the timestamp | `contracts.ORDER_COLUMN` |
 | 4 | **Superseded.** Standardization is Role 2's approved manifest (population std, all Train observations). | Team's approved manifest | `approved_input.load_approved_messages` |
 | 5 | Non-finite physical value replaced by the Train mean (standardized 0), counted; window stays valid. None occur. | Role 4 preprocessing docstring | `ApprovedStandardization.standardized_rows`, `MessageScaler.transform` |
@@ -210,12 +210,10 @@ window), `graph_stats_raw_34.npz` (34 raw statistics), `stat_scaler.json` (secon
 - **Isolation.** Test: consecutive Normal and Replay windows inside one run do not form a sequence.
 - **Leakage.** Second-stage scaler fitted on Train graphs only. The approved scaler is Train-only by construction.
 
-## Open items
+## Remaining source-verification notes
 
-1. **Window convention (blocking the final numbers).** Audit reproduces Role 2's windowing exactly. Floored
-   matches the authors' `floor(min timestamp)`. Both are produced. The team must pick one.
-2. **Node-key convention (blocking team sign-off).** The attack-free check supports it. The Replay check, which
-   would show whether the mismatch seen earlier comes from attack messages, needs the Replay raw logs.
+1. **Window convention — RESOLVED.** The team selected `floored` for all canonical production outputs. Audit is retained only as a legacy diagnostic and must not feed the final model.
+2. **Node-key convention — RESOLVED BY TEAM DECISION.** Sender IDs and receiver filename IDs use one shared key space. The available coverage diagnostics remain documented as limitations, not as an open approval item.
 3. **Latest-row timestamp (decision 3).** `rcvTime` is used. `sendTime` is the alternative.
 4. **Standardization convention.** Population std in the approved manifest, sample std in the authors' code.
    Effect about 3e-6 relative. Follow the manifest unless the team says otherwise.

@@ -1,4 +1,4 @@
-"""Role 3 contracts: constants, names, and the node-key convention that is still open (P0).
+"""Role 3 contracts: constants, names, and the approved node-key convention.
 
 Nothing in this module reads data. Other modules import these values so that each constant
 has exactly one definition.
@@ -63,8 +63,8 @@ class NodeKeyContract:
 
 
 P0_NODE_KEYS = NodeKeyContract(
-    name="working contract: sender_id and receiver filename id as one key space (data-supported for 71% of ids; team sign-off pending)",
+    name="team-approved contract: sender_id and receiver filename id share one key space",
     sender_column="sender_id",
     receiver_column="receiver_id",
-    confirmed=False,
+    confirmed=True,
 )

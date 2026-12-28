@@ -33,7 +33,7 @@ def main(out_dir=ROOT / "example_output"):
     observations, windows = windowed(simulate_dataset(seed=0))
     print(f"Observations: {len(observations)}   windows: {len(windows)}   (synthetic, Role 2 audit windowing)")
 
-    print("\nNode-key diagnostics (open P0 decision):")
+    print("\nNode-key diagnostics (approved contract):")
     for key, value in key_overlap_report(observations).items():
         print(f"  {key}: {value}")
 

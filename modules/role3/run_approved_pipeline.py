@@ -1,4 +1,4 @@
-"""Role 3 on Role 2's approved inputs: four scenarios x three splits, two window conventions.
+"""Role 3 on Role 2's approved inputs: four scenarios x three splits, using the approved floored window convention.
 
     python run_approved_pipeline.py --standardized-dir <role2>/standardized --role2-root <role2>
         [--raw-json-root <role2>]   optional: raw receiver logs, used only for the node-key diagnostic
@@ -9,7 +9,7 @@ Inputs (none are re-derived here):
   * windowing/ and paper_windowing/ parquet files from Role 2, used only as an independent cross-check
     of the window assignment, validity and Role 2 labels.
 
-Window conventions (both run; the team still has to choose one, open item 2):
+Canonical production window convention: floored. Audit mode is retained only for historical diagnostics and tests.
   audit    origin = minimum rcvTime of each (split, run)                 (Role 2 audit mode)
   floored  origin = minimum rcvTime floored to a whole second, per (split, run)
            (the MATLAB reference computes t0 = floor(min timestamp) per scenario)
@@ -48,7 +48,7 @@ from consistency_features import build_consistency, sequence_feature_names  # no
 
 SPLITS = ["Train", "Validation", "Test"]
 SPLIT_FILES = {"Train": "train", "Validation": "validation", "Test": "test"}
-CONVENTIONS = ["audit", "floored"]
+CONVENTIONS = ["floored"]
 # Role 2 window origin for paper mode (fixed per split, in ns). Used only to read Role 2's paper files.
 ROLE2_REFERENCE_NS = {"Train": 3600 * WINDOW_NS, "Validation": 12600 * WINDOW_NS, "Test": 7200 * WINDOW_NS}
 ROLE2_CLASS_TO_LABEL = {"Normal": "normal", "CPO": "constant_position_offset",
@@ -362,8 +362,8 @@ def main(argv=None):
                              messages.groupby(["split", "scenario"]).size().items()],
             "circular_variant_used": False,
         },
-        "node_key": {"contract": P0_NODE_KEYS.name, "confirmed": P0_NODE_KEYS.confirmed,
-                     **key_overlap_report(messages, P0_NODE_KEYS)},
+        "node_key": {**key_overlap_report(messages, P0_NODE_KEYS),
+                     "contract": P0_NODE_KEYS.name, "team_approved": P0_NODE_KEYS.confirmed},
         "transmission_identity": transmission_identity(messages),
         "namespace_evidence_normal": namespace_on_normal(args.standardized_dir, args.raw_json_root),
         "role2_totals": {c: role2_window_totals(args.role2_root, c) for c in CONVENTIONS},

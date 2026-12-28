@@ -3,7 +3,7 @@
 ## Working rules
 
 - Keep work scoped to the module/task assigned for the current week.
-- Before changing a shared column name, tensor shape, label rule, identity key, or window convention, raise it in the team discussion and update the P0 decision log.
+- Before changing a shared column name, tensor shape, label rule, identity key, or canonical canonical canonical window convention (`floored`) (`floored`) (`floored`), raise it in the team discussion and update the decision log.
 - Do not commit raw dataset files, generated Parquet, model checkpoints, local environments, or experiment outputs.
 - Add or update tests with every implementation change. Tests should cover a normal case, an edge case, and invalid input where applicable.
 - Use meaningful branch names, for example `role-2/loader-parquet` or `role-4/feature-spec`.

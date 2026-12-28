@@ -32,7 +32,7 @@ python run_week2_tests.py
 
 ## Current release status
 
-This is a Week 2 integrated **source and test release**. It is not represented as a completed end-to-end trained system yet. The current verified local test run is 245 passed and 3 skipped; the Parquet-dependent Role 3 approved-input suite must be run after installing `pyarrow` via `requirements.txt`. The full dataset-to-final-prediction orchestration and final frozen Test evaluation remain to be executed. See `docs/WEEK2_INTEGRATION_STATUS.md` and `docs/ROLE_HANDOFF_MAP.md`.
+This is a Week 2 integrated **source and test release**. It is not represented as a completed end-to-end trained system yet. In the current build environment, the combined run reached 364 passed and 4 skipped. The remaining 10 Role 3 approved-input test outcomes (8 errors and 2 failures) were blocked by the absence of the `pyarrow` runtime dependency; `pyarrow` is already declared in `requirements.txt`. Re-run `python run_week2_tests.py` after installing the declared dependencies. The full dataset-to-final-prediction orchestration and final frozen Test evaluation remain to be executed. See `docs/WEEK2_INTEGRATION_STATUS.md` and `docs/ROLE_HANDOFF_MAP.md`.
 
 ## Data policy
 

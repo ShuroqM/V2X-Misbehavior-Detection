@@ -5,21 +5,21 @@ specifies something; every choice that comes from code and not from the paper te
 `training_notes.md`.
 
 ## Inputs (not in this folder)
-- Role 3's handoff folder `V2X_role3/handoff/audit/` (graph_index.csv, sequence_index.csv.gz, sequence_stats_34.npz,
+- Role 3's canonical handoff folder `V2X_role3/handoff/floored/` (graph_index.csv, sequence_index.csv.gz, sequence_stats_34.npz,
   stat_scaler.json). Place Moaz's `V2X_role3` folder next to these scripts.
-- `graphs/graphs_audit.npz` (included): every graph's node features and edges, exported from Role 2's approved standardized
+- `graphs/graphs_floored.npz` (included): every graph's node features and edges, exported from Role 2's approved standardized
   data by Role 3's own code. To regenerate: `python export_graphs.py --standardized-dir <role2>/standardized --role2-root <role2>`.
   It matches Moaz's handoff exactly (same 50,400 graph ids and order, statistics difference 0.0, same labels).
 
 ## Run (in order)
     pip install -r requirements.txt
     python -m pytest -q tests                                                            # 19 tests
-    python train_gat.py --graphs graphs/graphs_audit.npz --preset code --seed 2022 --out runs/gat_code_2022
-    python train_bilstm.py --graphs graphs/graphs_audit.npz --gat-dir runs/gat_code_2022 \
-           --role3-dir V2X_role3/handoff/audit --seed 2022 --out runs/bilstm_code_2022
+    python train_gat.py --graphs graphs/graphs_floored.npz --preset code --seed 2022 --out runs/gat_code_2022
+    python train_bilstm.py --graphs graphs/graphs_floored.npz --gat-dir runs/gat_code_2022 \
+           --role3-dir V2X_role3/handoff/floored --seed 2022 --out runs/bilstm_code_2022
     # only after GAT, BiLSTM and scalers are frozen (once; writes a lock file):
-    python export_test.py --graphs graphs/graphs_audit.npz --gat-dir runs/gat_code_2022 \
-           --role3-dir V2X_role3/handoff/audit --bilstm-dir runs/bilstm_code_2022 --i-confirm-frozen
+    python export_test.py --graphs graphs/graphs_floored.npz --gat-dir runs/gat_code_2022 \
+           --role3-dir V2X_role3/handoff/floored --bilstm-dir runs/bilstm_code_2022 --i-confirm-frozen
 
 ## What each stage writes
 - `gat_log.json`: settings, seed, environment, per-epoch losses. `gat_embeddings.npz`: 64-D per graph, RAW, ids in Role 3's order.
@@ -35,7 +35,7 @@ embedding scaler is fitted on Train graphs only and applied unchanged; Test embe
 
 
 ## Update (Dec 26): BiLSTM with consistency inputs (optional)
-`train_bilstm.py --consistency-dir V2X_role3/handoff/audit` appends Role 3's 29 per-sender consistency features to each window
+`train_bilstm.py --consistency-dir V2X_role3/handoff/floored` appends Role 3's 29 per-sender consistency features to each window
 (98 -> 127 inputs; signed log1p, then Train z-score). Without the flag nothing changes (98-D, as before).
 Result (Validation only): temporary-head accuracy 51% -> 77%, but the fused trees do not improve (87.3% without the embedding,
 86.5% with it). Details and the pre-registered rule: `training_notes.md`. Test embeddings are still exported only after the team

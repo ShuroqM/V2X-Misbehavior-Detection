@@ -3,12 +3,9 @@
 Produced by `run_approved_pipeline.py` from Role 2's approved inputs (`standardized/`, manifest verified).
 Scope: all four scenarios (Normal, CPO, CSO, Replay) in all three splits (Train, Validation, Test).
 
-**Status: draft for the team.** Two window conventions are produced (`audit/` and `floored/`). The team has
-not yet chosen one, and the node-key contract is not signed off (see the README, open items 1 and 2).
-Until that decision, use the convention named in the README's current status, and treat the other as a
-sensitivity run.
+**Canonical production status: APPROVED.** Use `floored/` only for all downstream model training, validation, testing and final reporting. `audit/` is a legacy diagnostic output and is not a production input. The node-key contract is team-approved: sender and receiver IDs share one key space.
 
-## Files (per convention folder `audit/` or `floored/`)
+## Files (canonical production folder: `floored/`; audit is legacy only)
 
 | File | Rows | Contents |
 |---|---|---|
@@ -92,7 +89,7 @@ Replay Train audit sequences are 2,380 `data_replay` and 2,442 `normal`.
 
 ```python
 import numpy as np, pandas as pd, json
-d = "handoff/audit"                                  # or "handoff/floored"
+d = "handoff/floored"                               # canonical production handoff
 g = pd.read_csv(f"{d}/graph_index.csv")
 gs = np.load(f"{d}/graph_stats_raw_34.npz", allow_pickle=True)
 assert (gs["graph_id"] == g["graph_id"].to_numpy()).all()
@@ -114,10 +111,9 @@ per-run offset in paper mode); the 34 statistics for every window from the stand
 stage scaler; and every stride-1 sequence by a sliding loop. Result for both conventions: PASS. The largest
 statistic difference is 1.8e-14, and the sequence counts and identifiers match exactly.
 
-## What is not settled
+## Historical / non-production notes
 
-1. Window convention (audit or floored).
-2. Node-key contract (sender and receiver IDs in one space). The attack-free check supports it, but the
-   Replay check is not done.
-3. Which timestamp the authors sorted by for "latest row" and for windowing (rcvTime is used here).
-4. Scope: all four classes and three splits are generated. Confirm this is the agreed scope.
+1. `audit` counts and paths are retained only to reproduce earlier diagnostics; they are not canonical.
+2. The approved node-key contract is one shared key space for sender and receiver IDs.
+3. `rcvTime` is the project-approved timestamp for windowing and latest-row ordering.
+4. Scope is all four classes and all three official splits.

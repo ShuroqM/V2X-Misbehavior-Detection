@@ -480,7 +480,8 @@ def key_overlap_report(messages, contract=P0_NODE_KEYS):
     self_count = int((senders == receivers).sum())
     return {
         "contract": contract.name,
-        "confirmed": contract.confirmed,
+        "confirmed": False,  # diagnostic evidence is distinct from team approval
+        "team_approved": contract.confirmed,
         "distinct_sender_keys": len(send_set),
         "distinct_receiver_keys": len(recv_set),
         "receiver_keys_seen_as_sender": round(overlap, 6),

@@ -12,11 +12,7 @@ This release is assembled from the Week 1 `integration` repository plus the late
 | Role 6 | Mariam | `role6_real_data_stage.zip` | `modules/role6/` |
 
 ## Validation executed in this build environment
-Combined Week 1 baseline and Week 2 role tests, excluding the Parquet-dependent `modules/role3/tests/test_approved_input.py`: **361 passed, 4 skipped**. The command used `--import-mode=importlib` because Week 1 and Week 2 suites contain test modules with matching filenames.
-
-The full runner is `python run_week2_tests.py`; it includes all Week 1 and Week 2 tests and uses importlib collection to avoid duplicate test-module names.
-
-The Role 3 approved-input tests were excluded from this local run because this build environment does not have `pyarrow` installed and network access prevented installing it. Those tests write/read Parquet fixtures. Install the declared requirements (especially `pyarrow`) and run `python run_week2_tests.py` to execute the complete suite. The three skipped tests are reported by pytest; inspect their skip reasons in the test output.
+Combined Week 1 baseline and Week 2 role tests were run using `python run_week2_tests.py` with `--import-mode=importlib` to avoid duplicate test-module names. Result in this build environment: **364 passed, 4 skipped, 2 failed, 8 errors**. All 10 non-passing outcomes in `modules/role3/tests/test_approved_input.py` have the same root cause: `pyarrow` is not installed in this build environment, so pandas cannot write/read the Parquet fixtures. `pyarrow` is already declared in the root `requirements.txt`; network restrictions prevented installing it here. Re-run the full test command after installing the root requirements. The four skips are reported by pytest; inspect their skip reasons in the test output.
 
 ## Important distinction
 This is an integrated Week 2 source release with independently passing role test suites. It is **not yet a verified single-command full research pipeline**. The components still have role-specific entry points and artifact contracts. A full end-to-end run must verify the actual dataset paths, create standardized Parquet files, build the approved graph/sequence artifacts, export ID-aligned GAT/BiLSTM embeddings, and run physical-only and fused evaluation. No final Test result is claimed by this release.

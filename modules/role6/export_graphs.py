@@ -67,7 +67,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--standardized-dir", required=True)
     ap.add_argument("--role2-root", required=True)
-    ap.add_argument("--convention", default="audit", choices=["audit", "floored"])
+    ap.add_argument("--convention", default="floored", choices=["audit", "floored"])
     ap.add_argument("--out", default="graphs")
     a = ap.parse_args()
     export(a.standardized_dir, a.role2_root, a.convention, a.out)

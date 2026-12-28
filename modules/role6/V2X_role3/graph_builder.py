@@ -492,7 +492,7 @@ def role2_agreement(graph_index):
 
 
 def key_overlap_report(messages, contract=P0_NODE_KEYS):
-    """Diagnostics for the open P0 decision. Run it on the real subset before the full run.
+    """Diagnostics for the approved node-key contract. Run it on the real subset before the full run.
 
     receiver_keys_seen_as_sender: share of receiver keys that also appear as sender keys.
       Near 1 suggests one identity space is plausible. Near 0 means the two columns cannot be merged.
@@ -504,7 +504,8 @@ def key_overlap_report(messages, contract=P0_NODE_KEYS):
     self_count = int((senders == receivers).sum())
     return {
         "contract": contract.name,
-        "confirmed": contract.confirmed,
+        "confirmed": False,  # legacy field: diagnostic evidence alone does not certify identity
+        "team_approved": contract.confirmed,
         "distinct_sender_keys": len(send_set),
         "distinct_receiver_keys": len(recv_set),
         "receiver_keys_seen_as_sender": round(overlap, 6),

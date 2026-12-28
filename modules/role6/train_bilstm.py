@@ -1,7 +1,7 @@
 """Stage 2: standardize GAT embeddings (Train only), build 10 x 98 inputs, train the BiLSTM, export 128-D embeddings.
 
-    python train_bilstm.py --graphs graphs/graphs_audit.npz --gat-dir runs/gat_code_2022 \
-        --role3-dir V2X_role3/handoff/audit --seed 2022 --out runs/bilstm_code_2022
+    python train_bilstm.py --graphs graphs/graphs_floored.npz --gat-dir runs/gat_code_2022 \
+        --role3-dir V2X_role3/handoff/floored --seed 2022 --out runs/bilstm_code_2022
 
 Training follows MATLAB trainingOptions('adam', MaxEpochs 15, MiniBatchSize 32, InitialLearnRate 1e-3,
 ValidationPatience 4, Shuffle every-epoch): validation every 50 iterations, stop after 4 validations without

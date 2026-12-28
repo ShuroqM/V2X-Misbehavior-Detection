@@ -1,6 +1,6 @@
 """Stage 1: train the GAT with the temporary 4-class head, then export one 64-D embedding per graph.
 
-    python train_gat.py --graphs graphs/graphs_audit.npz --preset code --seed 2022 --out runs/gat_code_2022
+    python train_gat.py --graphs graphs/graphs_floored.npz --preset code --seed 2022 --out runs/gat_code_2022
 
 Follows the authors' MATLAB loop: one graph per Adam step (batch_size 1), the epoch with the lowest
 mean Validation loss is kept, and the temporary head is not used afterwards.

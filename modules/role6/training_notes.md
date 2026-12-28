@@ -47,7 +47,7 @@ copied; the GAT is exactly the MATLAB formula (tested against a plain per-graph 
 ## Open items
 - GAT lr/epochs: code (1e-3, 8) or paper table (5e-3, 25)? Both are runnable with `--preset`.
 - Data curation: replicate the authors' selection, or report results on the full official runs and say so.
-- Window convention: audit used here; floored is available (`export_graphs.py --convention floored`).
+- Window convention: floored is the approved production convention; audit is retained only for legacy comparison.
 - Node key is still the working contract, not signed off.
 - The temporary-head results are diagnostics only; the replication result is Mostafa's final Test run.
 
