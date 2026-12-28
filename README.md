@@ -10,7 +10,7 @@ This repository implements a four-class V2X misbehavior-detection workflow using
 - `modules/classification/` — temporal descriptors, physical/fused feature assembly, bagged-tree selection and final evaluation.
 - `modules/attribution/` — separate sender-attribution research extension; it is not mixed into the detection baseline.
 - `src/v2x_misbehavior/` — shared package contracts and reusable data/graph utilities.
-- `data/raw/` — place the four source scenario folders here; raw data and generated outputs are intentionally not committed.
+- `data/raw/` — Reserved for optional local raw-data storage; not the active dataset path.
 
 ## Environment
 
@@ -33,14 +33,27 @@ python run_week2_tests.py
 
 ## Data placement
 
-`modules/data_preparation/src/four_class_loader.py` expects these folders under `modules/data_preparation/data/`:
+The four source scenario folders must be placed under:
 
-- `InTAS_highway_2/`
-- `InTAS_highway_2_constantPositionOffset/`
-- `InTAS_highway_2_constantSpeedOffset/`
-- `InTAS_highway_2_dataReplay/`
+```text
+modules/data_preparation/data/
+├── InTAS_highway_2/
+├── InTAS_highway_2_constantPositionOffset/
+├── InTAS_highway_2_constantSpeedOffset/
+└── InTAS_highway_2_dataReplay/
+```
 
-Each scenario contains `Train`, `Validation`, and `Test` subfolders in the layout used by the source JSON dataset. Keep the original split assignment; do not merge or reshuffle splits.
+Each scenario must retain its original split structure:
+
+```text
+Train/
+Validation/
+Test/
+```
+
+Keep the original JSON files and split assignments unchanged. Do not merge or reshuffle the splits.
+
+**Important:** `modules/data_preparation/data/` is local-only and must never be committed or pushed to GitHub. The repository's `.gitignore` excludes this directory.
 
 ## Baseline stages
 

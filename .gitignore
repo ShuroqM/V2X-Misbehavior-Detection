@@ -36,3 +36,10 @@ venv/
 __pycache__/
 .pytest_cache/
 .env
+
+# Local V2X datasets - never commit
+/modules/data_preparation/data/
+/data/raw/
+
+# Local generated outputs
+/data/processed/
