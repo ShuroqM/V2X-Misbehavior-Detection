@@ -42,7 +42,10 @@ def fuse_features(bilstm, temporal):
 
 class BaggedTrees:
     def __init__(self, n_estimators=800, min_samples_leaf=1, max_features=MAX_FEATURES,
-                 random_state=2022, n_jobs=-1):
+                 random_state=2022, n_jobs=-1, expected_names=MODEL_FEATURE_NAMES):
+        # expected_names: MODEL_FEATURE_NAMES for the fused model (298),
+        # TEMPORAL_NAMES for the physical-only baseline (170).
+        self.expected_names = tuple(expected_names)
         self.params = dict(
             n_estimators=n_estimators, min_samples_leaf=min_samples_leaf,
             max_features=max_features, random_state=random_state, n_jobs=n_jobs,
@@ -53,7 +56,7 @@ class BaggedTrees:
     def fit(self, X_train, y_train, feature_names, *, split):
         if split != "train":
             raise ValueError(f"fit accepts only split='train', got {split!r}")
-        X = check_model_matrix(X_train, feature_names)
+        X = check_model_matrix(X_train, feature_names, self.expected_names)
         y = self._labels(y_train, len(X))
         if len(np.unique(y)) < 2:
             raise ValueError("training data needs at least two classes")
@@ -70,7 +73,7 @@ class BaggedTrees:
     def _check(self, X, feature_names):
         if self.model_ is None:
             raise RuntimeError("call fit first")
-        return check_model_matrix(X, feature_names)
+        return check_model_matrix(X, feature_names, self.expected_names)
 
     def predict_proba(self, X, feature_names):
         """[n, 4] in CLASS_NAMES order; classes absent from Train get 0."""

@@ -1,0 +1,11 @@
+# Core pipeline and test dependencies
+numpy
+pandas
+pyarrow
+scikit-learn
+networkx
+pytest
+
+# Role 6 deep-learning dependencies (install if running GAT/BiLSTM)
+torch
+torch-geometric

@@ -1,0 +1,13 @@
+scenario,split,files,observations,attacker_0,attacker_1,attacker_missing,attacker_other,missing_sender_pos,missing_sender_pos_noise,missing_sender_spd,missing_sender_spd_noise,missing_sender_acl,missing_sender_acl_noise,missing_sender_hed,missing_sender_hed_noise,missing_receiver_pos,missing_receiver_pos_noise,missing_receiver_spd,missing_receiver_spd_noise,missing_receiver_acl,missing_receiver_acl_noise,missing_receiver_hed,missing_receiver_hed_noise,sendTime_str,rcvTime_str,sender_alias_str,messageID_str,sendTime_int,rcvTime_int,sender_alias_int,messageID_int
+InTAS_highway_2,Train,482,37701,0,0,37701,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37701.0,37701.0,37701.0,37701.0,0.0,0.0,0.0,0.0
+InTAS_highway_2,Validation,152,17977,0,0,17977,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17977.0,17977.0,17977.0,17977.0,0.0,0.0,0.0,0.0
+InTAS_highway_2,Test,476,44259,0,0,44259,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,44259.0,44259.0,44259.0,44259.0,0.0,0.0,0.0,0.0
+InTAS_highway_2_constantPositionOffset,Train,482,37701,29870,7831,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,37701.0,37701.0,37701.0,37701.0
+InTAS_highway_2_constantPositionOffset,Validation,152,17977,14730,3247,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,17977.0,17977.0,17977.0,17977.0
+InTAS_highway_2_constantPositionOffset,Test,476,44259,35549,8710,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,44259.0,44259.0,44259.0,44259.0
+InTAS_highway_2_constantSpeedOffset,Train,482,37701,30171,7530,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,37701.0,37701.0,37701.0,37701.0
+InTAS_highway_2_constantSpeedOffset,Validation,152,17977,13979,3998,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,17977.0,17977.0,17977.0,17977.0
+InTAS_highway_2_constantSpeedOffset,Test,476,44259,35359,8900,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,44259.0,44259.0,44259.0,44259.0
+InTAS_highway_2_dataReplay,Train,482,37701,31160,6541,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,37701.0,37701.0,37701.0,37701.0
+InTAS_highway_2_dataReplay,Validation,152,17977,14765,3212,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,17977.0,17977.0,17977.0,17977.0
+InTAS_highway_2_dataReplay,Test,476,44259,35516,8743,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,0.0,44259.0,44259.0,44259.0,44259.0

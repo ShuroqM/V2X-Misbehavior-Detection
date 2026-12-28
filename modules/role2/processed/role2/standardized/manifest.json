@@ -1,0 +1,60 @@
+{
+    "population": "All Train receiver observations",
+    "fit_split": "Train",
+    "fit_observations": 150804,
+    "features": [
+        "position_x",
+        "position_y",
+        "speed_x",
+        "speed_y",
+        "acceleration_x",
+        "acceleration_y",
+        "heading",
+        "distance"
+    ],
+    "standard_deviation": "Population (ddof=0)",
+    "epsilon": 1e-12,
+    "formula": "(x - mean) / scale",
+    "zero_variance_rule": "scale = 1",
+    "mean": [
+        216522.75829286838,
+        452333.16114632756,
+        1.618466632535067,
+        -2.7711679633043262,
+        0.10839610994370778,
+        -0.2730277086312799,
+        164.66476346722578,
+        186.74123735276294
+    ],
+    "std": [
+        106.30763333040788,
+        249.48644763369583,
+        11.20605994019796,
+        19.5942525672758,
+        0.9141625622029519,
+        1.281241618530959,
+        97.48551987047531,
+        83.95028342776453
+    ],
+    "scale": [
+        106.30763333040788,
+        249.48644763369583,
+        11.20605994019796,
+        19.5942525672758,
+        0.9141625622029519,
+        1.281241618530959,
+        97.48551987047531,
+        83.95028342776453
+    ],
+    "input_sha256": {
+        "train": "37f4a91d05854b6b20689e0e2cfe021ad3f1828c3677070bdd9bfd7457c87739",
+        "validation": "15f2e614b1081f7961b71db8c7652fc612183a7b577bca8d8148ded692bc3c48",
+        "test": "2fc845a33b2a61b881bb27d2a97573f8111da328654d3a687635305c860a59b2"
+    },
+    "output_sha256": {
+        "train": "321cc728757162d463b7d2da36081a70f9a93d8f4329e12ac3ce7e72b63eba6e",
+        "validation": "3d5342cab398f6d5dd402dd7b70ce262a09af6e780181cc68e0cd4ee2c0d7632",
+        "test": "dc42b1ba4f91100d152c568f52a2d9117deb931cb093ee0fc627a82c8ecda4cd",
+        "scaler": "5a6317ecfc30d1fc56800e59f8faf208b11e52c52e914e4fe79720520d9bf5e9"
+    }
+}

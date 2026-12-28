@@ -21,3 +21,18 @@ data/processed/**
 # Local outputs
 outputs/
 experiments/logs/
+
+# Local datasets and generated artifacts
+data/raw/**
+data/processed/**
+*.parquet
+*.pt
+*.pth
+*.npz
+*.pkl
+*.pickle
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env

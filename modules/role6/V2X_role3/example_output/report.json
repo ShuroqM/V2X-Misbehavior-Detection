@@ -1,0 +1,32 @@
+{
+  "graph_windows": 108,
+  "valid_windows": 108,
+  "invalid_windows": 0,
+  "segments": 5,
+  "segment_lengths": [
+    12,
+    16,
+    25,
+    25,
+    30
+  ],
+  "boundary_reasons": {
+    "split_or_run_change": 3,
+    "time_gap": 1
+  },
+  "expected_independent": 63,
+  "enumerated": 63,
+  "kept": 63,
+  "excluded_multiple_attack_types": 0,
+  "difference_expected_minus_kept": 0,
+  "kept_label_counts": {
+    "normal": 35,
+    "data_replay": 28
+  },
+  "checks": {
+    "enumerated_equals_independent_count": true,
+    "segment_lengths_match": true,
+    "kept_plus_excluded_equals_enumerated": true,
+    "difference_equals_label_exclusions": true
+  }
+}

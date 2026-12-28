@@ -1,0 +1,5 @@
+split,class_id,class_name,messages
+Train,0,Normal,358
+Train,1,CPO,10
+Train,2,CSO,16
+Train,3,Replay,16

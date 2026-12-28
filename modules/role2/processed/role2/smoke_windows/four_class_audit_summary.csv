@@ -1,0 +1,17 @@
+split,mode,scenario,class_id,class_name,windows,valid_windows
+Train,audit,CPO,0,Normal,38,38
+Train,audit,CPO,1,CPO,10,10
+Train,audit,CPO,2,CSO,0,0
+Train,audit,CPO,3,Replay,0,0
+Train,audit,CSO,0,Normal,32,32
+Train,audit,CSO,1,CPO,0,0
+Train,audit,CSO,2,CSO,16,16
+Train,audit,CSO,3,Replay,0,0
+Train,audit,Normal,0,Normal,48,48
+Train,audit,Normal,1,CPO,0,0
+Train,audit,Normal,2,CSO,0,0
+Train,audit,Normal,3,Replay,0,0
+Train,audit,Replay,0,Normal,32,32
+Train,audit,Replay,1,CPO,0,0
+Train,audit,Replay,2,CSO,0,0
+Train,audit,Replay,3,Replay,16,16

@@ -1,54 +1,39 @@
-# V2X Misbehavior Detection — Integrated Repository
+# V2X Misbehavior Detection — Week 2 Integrated Source
 
-This repository consolidates the current deliverables from Roles 2–6 and the Project Lead integration scaffold. It is an integration workspace, not a claim that the full research pipeline has completed end-to-end training.
+This repository combines the Week 1 integration baseline with the latest Week 2 deliverables for Roles 2–6. Each role is preserved under `modules/roleN/`; Week 1 shared package code remains under `src/v2x_misbehavior/`.
 
-## Repository map
-- `src/v2x_misbehavior/data/`: Role 2 loader and windowing.
-- `src/v2x_misbehavior/graph/`: Role 3 graph construction, graph statistics, labels, and sequences.
-- `src/v2x_misbehavior/features/`: integrated physical feature extraction copy.
-- `modules/role4/`: preserved Role 4 feature engineering, preprocessing, temporal features, Bagged Trees, metrics, leakage guard, and tests.
-- `modules/role5/`: Role 5 Data Replay attribution pilot source and compact outputs; no raw dataset.
-- `modules/role6/`: Role 6 GAT/BiLSTM proof-of-concept and shape tests.
-- `docs/`: integration notes, specs, and decisions.
+## Setup
 
-## Quick start
-Use Python 3.12 or 3.13 in a virtual environment. Install the dependencies needed by each role separately:
+Python 3.10+ is required. Create and activate a virtual environment, then install dependencies:
 
 ```bash
-pip install -r requirements-role2.txt
-pip install -r requirements-role4.txt
-pip install -r requirements-role6.txt
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-Role 5 data-dependent scripts additionally need `pandas` (`pip install -r requirements-role5.txt`) and a local dataset directory. Role 6 requires PyTorch; optional PyTorch Geometric is not mandatory for the plain-PyTorch prototype.
+For Role 6, install the PyTorch/PyG build compatible with your machine and Python/CUDA version using the official PyTorch Geometric installation instructions before running its training scripts.
 
-## Tests
-Run each suite from its own folder to preserve the original standalone import layout:
+## Run tests
 
 ```bash
-# Root: Role 2 + Role 3 integrated tests
-python -m pytest -q
-
-# Role 4
-cd modules/role4
-python -m pytest -q
-
-# Role 6
-cd ../role6
-python -m pytest -q test_shapes.py
+python run_week2_tests.py
 ```
 
-Role 5 scripts are data-analysis utilities and currently do not include an automated test suite.
+## Role entry points
 
-## Current validation boundary
-- Role 2 + Role 3 unit tests: 118 passed, 1 skipped in this environment.
-- Role 4 and Role 6 suites must be run in environments with their declared dependencies.
-- Role 6 is a shape/proof-of-concept implementation; no trained weights or project performance results are included.
-- Role 5 is a 100-message attribution evidence pilot; coverage is not accuracy.
-- A complete end-to-end run on the full dataset and model training has not yet been performed.
+- Role 2: `modules/role2/src/` — inspect `four_class_loader.py`, `four_class_windowing.py`, `physical_standardizer.py`, and `validation_summary.md`.
+- Role 3: `modules/role3/run_approved_pipeline.py` and `modules/role3/run_real_subset.py`. Read `modules/role3/README.md` first.
+- Role 4: `modules/role4/pipeline.py`, `modules/role4/final_test.py`; see `modules/role4/README.md`.
+- Role 5: `modules/role5/phase2/src/`; see its evaluation protocol and development report.
+- Role 6: `modules/role6/train_gat.py`, `modules/role6/train_bilstm.py`, and `modules/role6/export_test.py`; see its README and training notes.
+
+## Current release status
+
+This is a Week 2 integrated **source and test release**. It is not represented as a completed end-to-end trained system yet. The current verified local test run is 245 passed and 3 skipped; the Parquet-dependent Role 3 approved-input suite must be run after installing `pyarrow` via `requirements.txt`. The full dataset-to-final-prediction orchestration and final frozen Test evaluation remain to be executed. See `docs/WEEK2_INTEGRATION_STATUS.md` and `docs/ROLE_HANDOFF_MAP.md`.
 
 ## Data policy
-Do not commit raw JSON receiver logs, full dataset archives, large Parquet exports, model checkpoints, virtual environments, or secrets. Use `data/raw/` locally; only commit small, anonymized fixtures explicitly approved for tests.
 
-## Integration notes
-See `docs/INTEGRATION_NOTES.md`, `docs/decisions/DEC-001-initial-integration.md`, and each role's README/specification. Assumptions and unresolved interfaces are documented rather than silently presented as paper-confirmed facts.
+Place licensed source datasets locally under the documented data paths; do not commit raw datasets, generated Parquet files, checkpoints, embeddings, credentials, or local virtual environments.

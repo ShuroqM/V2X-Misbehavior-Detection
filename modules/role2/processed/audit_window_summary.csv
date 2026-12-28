@@ -1,0 +1,4 @@
+split,observations,windows,valid_windows,gaps,replay_windows
+Train,37701,5831,5831,120,2219
+Validation,17977,1581,1581,15,830
+Test,44259,5188,5188,99,2345

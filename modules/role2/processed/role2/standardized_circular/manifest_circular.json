@@ -1,0 +1,80 @@
+{
+    "experiment": "Circular Heading",
+    "population": "All Train receiver observations",
+    "fit_split": "Train",
+    "fit_observations": 150804,
+    "source_features": [
+        "position_x",
+        "position_y",
+        "speed_x",
+        "speed_y",
+        "acceleration_x",
+        "acceleration_y",
+        "heading",
+        "distance"
+    ],
+    "features": [
+        "position_x",
+        "position_y",
+        "speed_x",
+        "speed_y",
+        "acceleration_x",
+        "acceleration_y",
+        "sin_heading",
+        "cos_heading",
+        "distance"
+    ],
+    "heading_unit": "degrees",
+    "heading_transform": [
+        "sin(deg2rad(heading mod 360))",
+        "cos(deg2rad(heading mod 360))"
+    ],
+    "standard_deviation": "Population (ddof=0)",
+    "epsilon": 1e-12,
+    "formula": "(x - mean) / scale",
+    "zero_variance_rule": "scale = 1",
+    "mean": [
+        216522.75829286838,
+        452333.16114632756,
+        1.618466632535067,
+        -2.7711679633043262,
+        0.10839610994370778,
+        -0.2730277086312799,
+        0.10034383669878313,
+        -0.15335732177335257,
+        186.74123735276294
+    ],
+    "std": [
+        106.30763333040788,
+        249.48644763369583,
+        11.20605994019796,
+        19.5942525672758,
+        0.9141625622029519,
+        1.281241618530959,
+        0.6552442035406432,
+        0.7328490158425952,
+        83.95028342776453
+    ],
+    "scale": [
+        106.30763333040788,
+        249.48644763369583,
+        11.20605994019796,
+        19.5942525672758,
+        0.9141625622029519,
+        1.281241618530959,
+        0.6552442035406432,
+        0.7328490158425952,
+        83.95028342776453
+    ],
+    "input_sha256": {
+        "train": "37f4a91d05854b6b20689e0e2cfe021ad3f1828c3677070bdd9bfd7457c87739",
+        "validation": "15f2e614b1081f7961b71db8c7652fc612183a7b577bca8d8148ded692bc3c48",
+        "test": "2fc845a33b2a61b881bb27d2a97573f8111da328654d3a687635305c860a59b2"
+    },
+    "output_sha256": {
+        "train": "a8f268426d6a8098b75b0fa38428a60bba99151b7d1b37566a357bdb94f5feaf",
+        "validation": "eb095819ce5a0cf0347c7697b98cc4713e0c54d1efef3acb50b812b6555a14db",
+        "test": "65ebee9d7302049292f8e8149af50109b2065d512d17e65f135928c4e163abcb",
+        "scaler": "5139877f2629973fb3d93b50af25cd3922ac75171574453346a73d6463795c17"
+    }
+}
